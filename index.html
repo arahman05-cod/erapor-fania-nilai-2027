@@ -1163,11 +1163,12 @@
         { g: 'XI', phase: 'Fase F' },
         { g: 'XII', phase: 'Fase F' }
       ];
+      const letters = ['A', 'B', 'C'];
       const list = [];
       grades.forEach(gr => {
         depts.forEach(dp => {
-          for (let i = 1; i <= 3; i++) {
-            const label = `${gr.g} ${dp.code} ${i}`;
+          letters.forEach(letter => {
+            const label = `${gr.g} ${dp.code} ${letter}`;
             list.push({
               id: label.replace(/\s+/g, '_'),
               name: label,
@@ -1176,7 +1177,7 @@
               grade: gr.g,
               phase: gr.phase
             });
-          }
+          });
         });
       });
       return list;
@@ -1184,16 +1185,15 @@
 
     function buildInitialStudents() {
       return [
-        { id: 'st-1', nipd: '2627001', nisn: '0102308744', name: 'ARCELLY BILQISTI', dept: 'FAR', classId: 'X_FAR_1' },
-        { id: 'st-2', nipd: '2627002', nisn: '3100717209', name: 'CELSI OKTAVIA', dept: 'FAR', classId: 'X_FAR_1' },
-        { id: 'st-3', nipd: '2627003', nisn: '0107920630', name: 'ESTER SOPHIA SIAGIAN', dept: 'FAR', classId: 'X_FAR_1' },
-        { id: 'st-4', nipd: '2627004', nisn: '0109067959', name: 'GEA DWI MARSHA PUTRI', dept: 'KEP', classId: 'X_KEP_1' },
-        { id: 'st-5', nipd: '2627005', nisn: '0103773208', name: 'KARENINA ADELLIA ALAMSYAH PUTRI', dept: 'KEP', classId: 'X_KEP_1' },
-        { id: 'st-6', nipd: '2627006', nisn: '0109434649', name: 'KHAMILA NURUDLIYA FAIZZA', dept: 'AK', classId: 'X_AK_1' },
-        { id: 'st-7', nipd: '2627007', nisn: '0095482066', name: 'MUTIARA DIVINA AURELIA', dept: 'AK', classId: 'X_AK_1' }
+        { id: 'st-1', nipd: '2627001', nisn: '0102308744', name: 'ARCELLY BILQISTI', dept: 'FAR', classId: 'X_FAR_A' },
+        { id: 'st-2', nipd: '2627002', nisn: '3100717209', name: 'CELSI OKTAVIA', dept: 'FAR', classId: 'X_FAR_A' },
+        { id: 'st-3', nipd: '2627003', nisn: '0107920630', name: 'ESTER SOPHIA SIAGIAN', dept: 'FAR', classId: 'X_FAR_A' },
+        { id: 'st-4', nipd: '2627004', nisn: '0109067959', name: 'GEA DWI MARSHA PUTRI', dept: 'KEP', classId: 'X_KEP_A' },
+        { id: 'st-5', nipd: '2627005', nisn: '0103773208', name: 'KARENINA ADELLIA ALAMSYAH PUTRI', dept: 'KEP', classId: 'X_KEP_A' },
+        { id: 'st-6', nipd: '2627006', nisn: '0109434649', name: 'KHAMILA NURUDLIYA FAIZZA', dept: 'AK', classId: 'X_AK_A' },
+        { id: 'st-7', nipd: '2627007', nisn: '0095482066', name: 'MUTIARA DIVINA AURELIA', dept: 'AK', classId: 'X_AK_A' }
       ];
     }
-
     let appState = {
       classes: buildDefaultClasses(),
       students: buildInitialStudents(),
